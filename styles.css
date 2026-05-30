@@ -1,0 +1,135 @@
+body, h1, h2, p{
+  margin: 0;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1{
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 0;
+  animation: glow up 1.5s infinite alternate;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #1c5361, #0c22e7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(131, 25, 218, 0.5);
+}
+
+header::before{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 150%;
+  background: radial-gradient(circle, rgba255,255,255,0.2) 0%, transparent 70%;
+  z-index: pulse 1s infinite;
+  border: 50%;
+}
+
+@keyframes pulse{
+  0%{
+    transform: translate(-50%,-50%)scale(1);
+    opacity: 1;
+  }
+  50%{
+    transform: translate(-50%,-50%)scale(1.2);
+    opacity: 0.6;
+  }
+  100%{
+    transform: translate(-50%,-50%)scale(1);
+    opacity: 1;
+  }
+}
+
+p{
+  color:rgb(255, 255, 255)
+
+}
+
+h1{ 
+  font-size: 2rem;
+  color: #1c5361;
+}
+
+h2{
+  color: aliceblue;
+}
+
+main{
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.panel{
+   display: none;
+   padding: 20px;
+   background-color: rgb(76, 0, 255);
+   border-radius: 10px;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+   animation: FadeIn 0.5s ease;
+}
+
+.panel img{
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.panel h2{
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.panel p{
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.navigation{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button{
+  background-color: aliceblue;
+  color:blue;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: backgroud-color 0,3s;
+}
+
+.button:hover{
+  background-color: aqua;
+}
+
+#panel1:checked ~ #contend-panel1,
+#panel2:checked ~ #contend-panel2,
+#panel3:checked ~ #contend-panel3,
+#panel4:checked ~ #contend-panel4,
+#panel5:checked ~ #contend-panel5{
+  display: block;
+}
+
+@keyframes FadeIn {
+  from{
+    opacity: 0;
+    
+  }
+}
